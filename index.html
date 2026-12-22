@@ -54462,8 +54462,17 @@ function reachStacker(x,z,loaded,bodyColor){const g=new T.Group();g.userData.kin
  for(const [wx,r,zs] of [[-3.6,1.45,[1.7,2.75]],[3.9,1.3,[2.4]]])for(const zz of zs)for(const s of [-1,1]){const w=cylinder(g,wx,r,s*zz,r,.95,tire);w.rotation.x=Math.PI/2;const hub=cylinder(g,wx,r,s*(zz+.49),r*.45,.04,'#3a3f41');hub.rotation.x=Math.PI/2;}
  box(g,-3.6,1.45,0,.9,.9,3,'#2b2f30');
  // Cab with glazing.
- box(g,-1.3,2.95,-1.15,2.7,.3,2.3,black);box(g,-1.3,4.7,-1.15,2.6,3.2,2.2,mat(black,.2,.35));box(g,-1.3,6.35,-1.15,2.9,.25,2.5,black);
- box(g,-2.62,4.9,-1.15,.06,2.3,1.8,mat('#35535a',.4,.15));box(g,-1.3,4.9,-2.27,2.1,2.3,.06,mat('#35535a',.4,.15));
+ // Glazed cab: grey frame and lower panels, light tinted glass all round, and the operator in his seat (hi-vis vest,
+ // white hard hat, hands on the wheel) facing the boom end.
+ {const frame='#4a5155',glass=new T.MeshStandardMaterial({color:'#bfe0e8',metalness:.1,roughness:.08,transparent:true,opacity:.28,depthWrite:false});
+  box(g,-1.3,2.95,-1.15,2.7,.3,2.3,frame);box(g,-1.3,3.55,-1.15,2.62,.9,2.22,'#6b7377');box(g,-1.3,6.35,-1.15,2.9,.25,2.5,frame);
+  for(const x of [-2.57,-.03])for(const z of [-2.22,-.08])box(g,x,4.95,z,.12,2.6,.12,frame);
+  for(const [x,z,w,d] of [[-2.6,-1.15,.04,2.05],[0,-1.15,.04,2.05],[-1.3,-2.24,2.45,.04],[-1.3,-.06,2.45,.04]]){const m=box(g,x,5,z,w,2.5,d,glass);m.castShadow=false;}
+  box(g,-.95,3.95,-1.15,.75,.18,.8,'#2b2f30');box(g,-.6,4.6,-1.15,.16,1.1,.8,'#2b2f30');
+  box(g,-1.15,4.55,-1.15,.5,.85,.62,'#f2c418');box(g,-1.15,4.55,-1.15,.52,.12,.64,'#d9dedf');
+  mesh(g,new T.SphereGeometry(.2,10,8),mat('#d8b08c',0,.7),-1.18,5.2,-1.15);mesh(g,new T.SphereGeometry(.23,10,8,0,Math.PI*2,0,Math.PI/2),mat('#f4f4f0'),-1.18,5.27,-1.15);
+  for(const sd of [-.22,.22])beam(g,[-1.15,4.85,-1.15+sd],[-1.75,4.6,-1.15+sd*.6],.07,'#f2c418');
+  beam(g,[-2,3.9,-1.15],[-1.85,4.55,-1.15],.05,'#2b2f30');const wh=mesh(g,new T.TorusGeometry(.2,.03,6,14),mat('#1b1e1f'),-1.82,4.6,-1.15);wh.rotation.y=Math.PI/2;wh.rotation.x=.5;}
  // Railings, lights and exhaust.
  for(const s of [-1,1]){beam(g,[1,3.9,s*2.1],[3.2,3.9,s*2.1],.05,yellow);for(const bx of [1,2.1,3.2])beam(g,[bx,2.85,s*2.1],[bx,3.9,s*2.1],.05,yellow);}
  cylinder(g,5.5,5.8,1.9,.15,3.6,'#b7bcbc');box(g,-6.1,2.6,1.5,.3,.3,.4,'#f4f1dd');box(g,-6.1,2.6,-1.5,.3,.3,.4,'#f4f1dd');
@@ -54490,8 +54499,11 @@ function terminalTractor(number){const g=new T.Group();g.userData.kind='tractor'
  box(g,-.3,1,0,6.4,.45,2.2,'#9aa3a8');
  box(g,2.45,1.35,0,1.9,1.5,2.9,blue);for(let y=.9;y<1.9;y+=.3)box(g,3.42,y,.75,.05,.14,.9,'#16324f');box(g,3.42,1.55,-.7,.05,.25,.9,'#fff6c8');
  box(g,1.9,2.2,0,2.9,.35,2.9,white);
- box(g,1.95,3.45,-.35,2.3,2.2,2.1,white);box(g,1.95,4.62,-.35,2.4,.14,2.2,'#d7dcde');
- box(g,3.11,3.6,-.35,.04,1.4,1.8,glass);box(g,1.95,3.6,-1.41,1.8,1.4,.04,glass);box(g,1.95,3.6,.71,1.8,1.4,.04,glass);
+ // Cab: white lower panel, roof and corner posts; glass all round above the waist, with the driver inside.
+ box(g,1.95,2.65,-.35,2.3,.6,2.1,white);box(g,1.95,4.45,-.35,2.3,.2,2.1,white);box(g,1.95,4.62,-.35,2.4,.14,2.2,'#d7dcde');
+ for(const x of [.86,3.04])for(const z of [-1.34,.64])box(g,x,3.65,z,.12,1.4,.12,white);
+ glassPane(g,3.08,3.65,-.35,.04,1.4,1.9);glassPane(g,.82,3.65,-.35,.04,1.4,1.9);for(const z of [-1.38,.68])glassPane(g,1.95,3.65,z,2.1,1.4,.04);
+ seatedDriver(g,1.85,2.95,-.35,'#f2c418','#f4f4f0');
  box(g,1.95,4.85,-.9,.25,.3,.25,'#f29b1c');
  const sticker=document.createElement('canvas');sticker.width=256;sticker.height=256;const ink=sticker.getContext('2d');ink.fillStyle='#fff9de';ink.fillRect(0,0,256,256);ink.strokeStyle='#263947';ink.lineWidth=10;ink.strokeRect(9,9,238,238);ink.fillStyle='#102c40';ink.font='bold 190px Arial';ink.textAlign='center';ink.textBaseline='middle';ink.fillText(String(number),128,139);const texture=new T.CanvasTexture(sticker);texture.colorSpace=T.SRGBColorSpace;const decal=new T.Mesh(new T.PlaneGeometry(1.65,1.65),new T.MeshStandardMaterial({map:texture,roughness:.8}));decal.rotation.x=-Math.PI/2;decal.position.set(1.95,4.705,-.2);decal.name='TT '+number+' roof number';g.add(decal);
 
@@ -54575,12 +54587,29 @@ function highMast(g,x,z){const c='#8a9296';cylinder(g,x,.3,z,1.3,.6,'#5a6164');
  const flood=new T.PointLight('#fff0d2',200,70,1.3);flood.position.set(x,24,z);flood.visible=false;flood.castShadow=false;g.add(flood);gardenLights.push(flood);const p=new T.Mesh(new T.PlaneGeometry(58,58),poolMat);p.rotation.x=-Math.PI/2;p.position.set(x,.22,z);p.visible=false;p.renderOrder=2;g.add(p);pools.push(p);}
 function setNight(on){apmSigns.forEach(m=>m.emissiveIntensity=on?1.05:.15);cityWindowMaterial.color.set(on?'#e2ba78':'#2a3e48');cityWindowMaterial.emissiveIntensity=on?1.1115:0;beaconMat.emissiveIntensity=on?3:.4;lampHead.emissiveIntensity=on?2.223:0;lampHead.color.set(on?'#fff1c9':'#dfe3e2');pools.forEach(p=>{p.visible=on;if(p.material.userData.baseOpacity===undefined)p.material.userData.baseOpacity=p.material.opacity;p.material.opacity=p.material.userData.baseOpacity*.855;});glows.forEach(sp=>{sp.visible=on;if(sp.material.userData.baseOpacity===undefined)sp.material.userData.baseOpacity=sp.material.opacity;sp.material.opacity=sp.material.userData.baseOpacity*.855;});gardenLights.forEach(light=>{if(light.userData.basePower===undefined)light.userData.basePower=light.intensity;light.intensity=light.userData.basePower*.855;light.visible=on;});}
 // Road tractor after the Scania photo (cab colour varies). Local forward +x, fifth wheel at x = -1.6.
-function roadTruck(color){const g=new T.Group();g.userData.kind='truck';const dark='#22272a',tire='#141719';
+// Shared cab glazing and a seated driver (hips at y, facing local +x, hands on the wheel), so cab interiors read as manned.
+const cabGlass=new T.MeshStandardMaterial({color:'#bfe0e8',metalness:.1,roughness:.08,transparent:true,opacity:.3,depthWrite:false});
+function glassPane(g,x,y,z,w,h,d){const m=box(g,x,y,z,w,h,d,cabGlass);m.castShadow=false;return m;}
+function seatedDriver(g,x,y,z,shirt='#f2c418',hat){box(g,x-.15,y-.1,z,.7,.16,.66,'#2b2f30');box(g,x-.45,y+.45,z,.14,1,.66,'#2b2f30');
+ box(g,x-.15,y+.45,z,.42,.75,.55,shirt);box(g,x-.15,y+.45,z,.44,.1,.57,'#d9dedf');
+ mesh(g,new T.SphereGeometry(.18,10,8),mat('#d8b08c',0,.7),x-.12,y+1.02,z);if(hat)mesh(g,new T.SphereGeometry(.2,10,8,0,Math.PI*2,0,Math.PI/2),mat(hat),x-.12,y+1.08,z);
+ for(const sd of [-.2,.2])beam(g,[x-.1,y+.7,z+sd],[x+.45,y+.5,z+sd*.6],.06,shirt);
+ const wh=mesh(g,new T.TorusGeometry(.19,.03,6,14),mat('#1b1e1f'),x+.5,y+.55,z);wh.rotation.y=Math.PI/2;wh.rotation.z=.5;beam(g,[x+.5,y+.55,z],[x+.8,y+.1,z],.04,'#2b2f30');}
+// Fleet number sticker (white plate, dark border and digits), used on the truck doors and cab roof.
+function fleetSticker(text){const c=document.createElement('canvas');c.width=256;c.height=160;const q=c.getContext('2d');q.fillStyle='#fffdf2';q.fillRect(0,0,256,160);q.strokeStyle='#1b2a36';q.lineWidth=10;q.strokeRect(6,6,244,148);
+ q.fillStyle='#102c40';q.font='bold 112px Arial';q.textAlign='center';q.textBaseline='middle';q.fillText(text,128,86);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return new T.MeshStandardMaterial({map:t,roughness:.6});}
+function roadTruck(color,number){const g=new T.Group();g.userData.kind='truck';const dark='#22272a',tire='#141719';
+ if(number){const st=fleetSticker(String(number));for(const sd of [-1,1]){const m=mesh(g,new T.PlaneGeometry(1.05,.66),st,2.55,2.55,sd*1.282);if(sd<0)m.rotation.y=Math.PI;m.castShadow=false;}
+  const r=mesh(g,new T.PlaneGeometry(1.6,.95),st,1.72,5.205,0);/* behind the roof beacons at x = 2.4 */r.rotation.x=-Math.PI/2;r.rotation.z=-Math.PI/2;r.castShadow=false;}
  box(g,-.3,1.05,0,7,.45,1.9,'#30363a');
- box(g,2.55,3.05,0,2.1,3,2.55,color);box(g,2.35,4.85,0,2.4,.7,2.45,color);box(g,3.62,3.95,0,.06,1.25,2.2,mat('#1f3440',.4,.15));
+ // Cab: solid below the waist (y 3.3), glazed above it on the front and both sides, so the driver shows.
+ box(g,2.55,2.425,0,2.1,1.75,2.55,color);box(g,2.35,4.85,0,2.4,.7,2.45,color);box(g,1.6,3.9,0,.2,1.2,2.55,color);
+ for(const x of [1.75,3.52])for(const z of [-1.2,1.2])box(g,x,3.9,z,.14,1.2,.14,color);
+ glassPane(g,3.58,3.9,0,.04,1.2,2.3);for(const z of [-1.26,1.26])glassPane(g,2.63,3.9,z,1.7,1.2,.04);
+ seatedDriver(g,2.5,3.35,-.55,'#3b5d7a');
  box(g,3.62,2.25,0,.12,1.3,2.3,dark);for(let y=1.75;y<2.8;y+=.28)box(g,3.7,y,0,.04,.08,1.6,'#6c7478');box(g,3.72,4.72,0,.1,.18,2.3,dark);
  box(g,3.65,1.15,0,.4,.7,2.6,dark);for(const z of [-.95,.95])box(g,3.82,1.55,z,.05,.22,.5,'#f3f0d8');
- for(const z of [-1.4,1.4]){beam(g,[3.3,4.1,z*.9],[3.75,4.1,z*1.05],.04,dark);box(g,3.8,3.6,z*1.08,.12,.9,.2,dark);box(g,2.2,2.5,z*.99,.9,.9,.1,dark);}
+ for(const z of [-1.4,1.4]){beam(g,[3.3,4.1,z*.9],[3.75,4.1,z*1.05],.04,dark);box(g,3.8,3.6,z*1.08,.12,.9,.2,dark);}
  box(g,.95,2.2,0,.5,1.8,2.2,'#434a4f');const tank=cylinder(g,.2,1.2,-1.05,.45,1.4,'#b9c0c3');tank.rotation.z=Math.PI/2;
  cylinder(g,-1.6,1.4,0,.75,.15,'#2b2f31');
  for(const [wx,r] of [[2.4,.62],[-1.8,.62]])for(const z of [-1.05,1.05]){const w=cylinder(g,wx,r,z,r,.5,tire);w.rotation.x=Math.PI/2;const hb=cylinder(g,wx,r,z*1.25,r*.45,.03,'#b8bec1');hb.rotation.x=Math.PI/2;}
@@ -54630,13 +54659,19 @@ function breakwater(root,pts,opt={}){const cap=opt.cap!==false,beacon=opt.beacon
 function tanker(name){const g=new T.Group();g.userData.kind='tanker';safetyLettering(g,-38.47,11.5,14.7,11.5);
  const hull=mesh(g,hullGeometry(),mat('#e0592b',.3,.5));hull.material.side=T.DoubleSide;
  const lower=mesh(g,hullGeometry(),mat('#7a2c24',.15,.85));lower.scale.set(.997,.3,.997);lower.position.y=-.85;
- box(g,-4,6.95,0,86,.2,14.6,'#8c4632');
+ box(g,-4.5,6.95,0,81,.2,14.6,'#8c4632');
  for(const z of [-2.2,-.8,.8,2.2])beam(g,[-34,7.6,z],[38,7.6,z],.18,'#b9b9b0');for(let x=-32;x<38;x+=6)box(g,x,7.2,0,.3,1,6,'#7d3a2b');
  box(g,2,7.3,0,72,.25,1.4,'#c9c1b5');
  for(let x=-30;x<36;x+=4.5)for(const z of [-5.5,5.5]){box(g,x,7.1,z,2.4,.9,1.8,'#9a4a35');}
  for(const z of [-3.5,3.5]){beam(g,[2,6.8,z],[2,11.5,z],.25,'#e0592b');beam(g,[2,11.5,z],[-4,9.5,z*1.6],.14,'#e0592b');}
  for(const x of [-6,8])for(const z of [-6.2,6.2])box(g,x,7.6,z,3,.9,1.2,'#d8d4c8');
- beam(g,[40,6.8,0],[40,17,0],.25,'#e0592b');beam(g,[38.5,14,0],[41.5,14,0],.1,'#e0592b');box(g,44,7.6,0,6,1.4,9,'#8c4632');
+ beam(g,[40,6.8,0],[40,17,0],.25,'#e0592b');beam(g,[38.5,14,0],[41.5,14,0],.1,'#e0592b');// Forecastle: a raised deck that follows the bow's own taper (hull half-widths 7.3 at x = 36, 4.7 at 44, 0.2 at 50), so it
+ // never overhangs the hull's sides; the main deck runs up to it.
+ {const hw=x=>x<=36?7.3:x<=44?7.3-(x-36)/8*2.6:4.7-(x-44)/6*4.5,xs=[36,38,40,42,44,46,48,49.6],sh=new T.Shape();
+  sh.moveTo(xs[0],-hw(xs[0])*.98);for(const x of xs.slice(1))sh.lineTo(x,-hw(x)*.98);for(const x of xs.slice().reverse())sh.lineTo(x,hw(x)*.98);
+  const fc=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:1.5,bevelEnabled:false}),mat('#8c4632'));fc.rotation.x=Math.PI/2;fc.position.y=8.35;g.add(fc);
+  const rail=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false}),mat('#a0503a'));rail.rotation.x=Math.PI/2;rail.position.y=8.42;rail.scale.set(1,1,1);g.add(rail);
+  box(g,36.05,7.6,0,.12,1.5,14.2,'#7d3a2b');}
  box(g,-43,12,0,9,10,13,'#f1f1ec');box(g,-42.5,17.9,0,8,1.8,17,'#f1f1ec');box(g,-42.5,19,0,8.6,.3,17.6,'#d4d6d0');
  for(let y=9;y<17;y+=2.5)for(const z of [-6.55,6.55])for(let x=-46;x<-40;x+=1.6)box(g,x,y,z,.8,.8,.08,'#2a3e48');
  for(let z=-7.5;z<8;z+=1.4)box(g,-38.4,18,z,.08,.9,1,'#2a3e48');
@@ -55118,9 +55153,10 @@ function pilotBoat(g,x,z,rot){const P=new T.Group();P.position.set(x,0,z);P.rota
  beam(P,[-1.2,4.2,0],[-1.2,5.6,0],.09,'#d5d9da');box(P,-1.2,5.7,0,.5,.12,1.6,'#2b2f31');beam(P,[-.4,4.3,.9],[-.4,6.6,.9],.03,'#2b2f31');
  for(const sd of [-1,1]){const ring=mesh(P,new T.TorusGeometry(.34,.11,6,12),mat('#e2622c'),1.4,2.6,sd*1.62);ring.rotation.y=Math.PI/2;}
  for(const sd of [-1,1]){beam(P,[5.6,2.6,sd*.6],[3.4,2.6,sd*1.5],.05,'#d5d9da');for(const bx of [3.6,4.6,5.4])beam(P,[bx,1.85,sd*(bx>5?.8:1.4)],[bx,2.6,sd*(bx>5?.8:1.4)],.05,'#d5d9da');}
- const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');q.font='bold 88px sans-serif';q.textAlign='center';q.fillStyle='#14181b';q.fillText('PILOT',256,100);
+ const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');q.font='bold 96px sans-serif';q.textAlign='center';q.fillStyle='#ffffff';q.fillText('PILOT',256,100);
  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
- for(const sd of [-1,1]){const m=mesh(P,new T.PlaneGeometry(4,1),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}),-1.4,2.9,sd*1.56);if(sd<0)m.rotation.y=Math.PI;}
+ // Big white PILOT on both hull sides below the sheer line, as on real pilot launches (clear of the wheelhouse windows).
+ for(const sd of [-1,1]){const m=mesh(P,new T.PlaneGeometry(3.6,.9),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}),-.9,1.12,sd*2.1);if(sd<0)m.rotation.y=Math.PI;m.rotation.x=sd*-.06;}
  return P;}
 // Berth supervisor: yellow hi-vis vest, white helmet, radio in hand. Walks his own patrol circle.
 function berthSupervisor(){const g=new T.Group();g.userData.kind='supervisor';
@@ -55559,9 +55595,9 @@ function build(){const root=new T.Group();root.name='Poti reference model';const
  const walkers=[['#c0392b','#2c3e50','#3b2a20'],['#2e86c1','#34495e','#1c1c1c'],['#f1c40f','#4a4a4a','#6b4a2b'],['#27ae60','#2c3e50','#2a2a2a'],['#8e44ad','#555b61','#8a6a3a'],['#e67e22','#1f2d3a','#1c1c1c'],['#ecf0f1','#3d4f63','#4a3222']].map(([a,b,c])=>{const p=pedestrian(a,b,c);root.add(p);return p;});
  // Reach stackers face each other across the tractor lane (x = 29.7).
  const stackers=[[20,Math.PI],[60,0]].map(([x,r])=>{const u=reachStacker(x,38,false);u.rotation.y=r;root.add(u);return u;});
- const truckColors=['#eef0f0','#b8302c','#1f4f9c','#e07a1f','#2f7d4a','#5b6672','#d9b32a','#8e44ad','#16a085','#34495e'];
+ const FLEET=[101,245,731,318,456,592,867,124,903,677,288,514];const truckColors=['#eef0f0','#b8302c','#1f4f9c','#e07a1f','#2f7d4a','#5b6672','#d9b32a','#8e44ad','#16a085','#34495e'];
  const truckCount=(root.PotiOps&&root.PotiOps.TRUCK&&root.PotiOps.TRUCK.count)||truckColors.length;
- const trucks=Array.from({length:truckCount},(_,i)=>truckColors[i%truckColors.length]).map(c=>{const truck=roadTruck(c),tr=semiTrailer();root.add(truck);root.add(tr);return {truck,trailer:tr,load:tr.userData.load};});
+ const trucks=Array.from({length:truckCount},(_,i)=>truckColors[i%truckColors.length]).map((c,i)=>{const truck=roadTruck(c,FLEET[i%FLEET.length]),tr=semiTrailer();root.add(truck);root.add(tr);return {truck,trailer:tr,load:tr.userData.load};});
  label(root,'BERTH 14',8,1,63.1,21,'#294c50');label(root,'BERTH 13',-64.5,1,26,17,'#294c50');label(root,'BERTH 12',8,1.2,5.1,17,'#294c50');label(root,'B15',77,1.2,98,15,'#294c50');
  const moored=vessel('#3fa9da',1,'maersk');moored.position.set(-8,0,80.1+PIER.north);root.add(moored);
  const moving=bulkVessel(.51);root.add(moving);const dredge=dredger();root.add(dredge);
@@ -56140,7 +56176,12 @@ root.PotiAtmosphere={create,audio};
 
 /* Poti photo-guided WebGL scene. Offline, procedural assets; illustrative movement. */
 (()=>{'use strict';const $=id=>document.getElementById(id),T=THREE,canvas=$('view');
-let renderer;try{renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});}catch(e){$('badge').textContent='WebGL ვერ ჩაირთო';$('time').textContent='გახსენი Chrome/Edge-ში ჩართული გრაფიკული აჩქარებით.';const m=document.createElement('div');m.className='panel';m.style.cssText='position:absolute;top:45%;left:25%;right:25%;text-align:center';m.textContent='3D რენდერისთვის საჭიროა WebGL 2. გვერდი არ იტვირთება — გრაფიკული რენდერი ვერ ჩაირთო.';$('app').append(m);return;}
+// Renderer start: try the full set-up first, then lighter ones (no antialiasing, low-power GPU, software fallback
+// allowed), so a busy or weak graphics card still gets a picture instead of the error panel.
+let renderer;for(const o of [{antialias:true,powerPreference:'high-performance'},{antialias:false},{antialias:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:false}]){try{renderer=new T.WebGLRenderer({canvas,alpha:false,...o});break;}catch(e){console.warn('WebGL start failed',o,e);}}
+// A lost context (driver reset, too many 3D tabs, phone sleep) recovers by itself; if it does not within 3 s, reload.
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>{if(renderer&&renderer.getContext().isContextLost())location.reload();},3000);});
+try{if(!renderer)throw Error('no WebGL 2');}catch(e){$('badge').textContent='WebGL ვერ ჩაირთო';$('time').textContent='გახსენი Chrome/Edge-ში ჩართული გრაფიკული აჩქარებით.';const m=document.createElement('div');m.className='panel';m.style.cssText='position:absolute;top:45%;left:25%;right:25%;text-align:center';m.innerHTML='<b>3D რენდერისთვის საჭიროა WebGL 2. გვერდი არ იტვირთება — გრაფიკული რენდერი ვერ ჩაირთო.</b><br><br>დახურეთ სხვა 3D/რუკის ჩანართები და სცადეთ ხელახლა. Chrome/Edge-ში ჩართეთ „Use graphics acceleration when available“ (Settings → System) და გადატვირთეთ ბრაუზერი.<br><br><button type=button id=gl-retry>ხელახლა ცდა</button>';$('app').append(m);$('gl-retry').onclick=()=>location.reload();return;}
 let detailed=innerWidth>700;renderer.setPixelRatio(detailed?Math.min(devicePixelRatio||1,1.5):1);renderer.shadowMap.enabled=detailed;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 $('quality').textContent=detailed?'დეტალური':'მსუბუქი';$('quality').onclick=()=>{autoQ.manual=true;detailed=!detailed;renderer.shadowMap.enabled=detailed;renderer.setPixelRatio(detailed?Math.min(devicePixelRatio||1,1.5):1);$('quality').textContent=detailed?'დეტალური':'მსუბუქი';resize();};
 const scene=new T.Scene();scene.background=new T.Color('#8daab3');scene.fog=new T.FogExp2('#8daab3',.0016);const camera=new T.PerspectiveCamera(42,1,.5,1400);
@@ -56814,7 +56855,7 @@ renderOps();
 </script><script>
 // GEO / ENG switch: translates every Georgian text node and label in the UI, including text written later by the scene.
 (function(){'use strict';
-const PAIRS=[['სპრედერი კონტეინერს მხოლოდ მაშინ ატარებს ზოლზე, როცა TT მის ქვეშ დადგება','The spreader brings a box over the lane only once the tractor has stopped under it'],['ტვისტლოკების ჯიხურები: მუშები TT-ს კონტეინერიდან საკეტებს ხსნიან','Twistlock huts: the crew take the locks off each box on its tractor'],['სუპერვაიზერი რაციით მართავს ოპერაციას','The berth supervisor runs the operation by radio'],['Hyster ავტომტვირთველი ცენტრალურ შტაბელთან','A Hyster forklift by the central stack'],['Gate 1: ოფიცერი სატვირთოს საშვს ხელის წამკითხველით ამოწმებს','Gate 1: an officer scans each driver\'s pass with a handheld reader'],['წითელი reach stacker ვაგონებს ტვირთავს და ცლის','The red reach stacker loads and unloads the flat wagons'],['Container Yard, სარკინიგზო ხაზი და გზის მონიშვნა','The container yard, the rail siding and the road markings'],['მექანიკოსების უბანი: Kia K2700 დროდადრო 0 ამწესთან მიდის','The mechanics\' corner: the Kia K2700 now and then drives to crane 0'],['Berth 12: Gottwald-ის ამწე ჩანგლიანი გრაიფერით ბალკერს ცლის','Berth 12: the Gottwald crane works the bulk carrier with a grab'],['ლოცმანის კატერი: გემს ბუიკებამდე ხვდება და ლოცმანი კიბით ადის','The pilot launch meets each ship before the buoys; the pilot climbs the rope ladder'],['დისპეჩერიის კოშკი: APM Terminals-ის აბრა და ქარსაზომი','The port control tower: the APM Terminals sign and the anemometer'],['სანავთობო ნავმისადგომი და ტანკერი','The tanker berth'],['ფეხით სავალი ხიდი გზის თავზე','The footbridge over the road'],['მინი საფეხბურთო მოედანი ქალაქში','The neighbourhood football pitch'],['ქალაქის ჩრდილოეთი ნაწილი: პარკინგები, სანაპირო გზა და ქვაყრილი','The north of the town: car parks, the coast road and the rock revetment'],['საშრობი დოკი და მცურავი ამწე','The dry dock and the floating crane'],['პანელები: დამალვა / ჩვენება','Panels: hide / show'],['ქარი <25 მ/წმ · ხილვადობა >80 მ','Wind <25 m/s · visibility >80 m'],['ქარი/დაქროლვა ≥ 25 მ/წმ','Wind/gust ≥ 25 m/s'],['ქარი ≥25 მ/წმ','Wind ≥25 m/s'],
+const PAIRS=[['დახურეთ სხვა 3D/რუკის ჩანართები და სცადეთ ხელახლა. Chrome/Edge-ში ჩართეთ „Use graphics acceleration when available“ (Settings → System) და გადატვირთეთ ბრაუზერი.','Close other 3D or map tabs and try again. In Chrome/Edge turn on “Use graphics acceleration when available” (Settings → System) and restart the browser.'],['ხელახლა ცდა','Try again'],['სპრედერი კონტეინერს მხოლოდ მაშინ ატარებს ზოლზე, როცა TT მის ქვეშ დადგება','The spreader brings a box over the lane only once the tractor has stopped under it'],['ტვისტლოკების ჯიხურები: მუშები TT-ს კონტეინერიდან საკეტებს ხსნიან','Twistlock huts: the crew take the locks off each box on its tractor'],['სუპერვაიზერი რაციით მართავს ოპერაციას','The berth supervisor runs the operation by radio'],['Hyster ავტომტვირთველი ცენტრალურ შტაბელთან','A Hyster forklift by the central stack'],['Gate 1: ოფიცერი სატვირთოს საშვს ხელის წამკითხველით ამოწმებს','Gate 1: an officer scans each driver\'s pass with a handheld reader'],['წითელი reach stacker ვაგონებს ტვირთავს და ცლის','The red reach stacker loads and unloads the flat wagons'],['Container Yard, სარკინიგზო ხაზი და გზის მონიშვნა','The container yard, the rail siding and the road markings'],['მექანიკოსების უბანი: Kia K2700 დროდადრო 0 ამწესთან მიდის','The mechanics\' corner: the Kia K2700 now and then drives to crane 0'],['Berth 12: Gottwald-ის ამწე ჩანგლიანი გრაიფერით ბალკერს ცლის','Berth 12: the Gottwald crane works the bulk carrier with a grab'],['ლოცმანის კატერი: გემს ბუიკებამდე ხვდება და ლოცმანი კიბით ადის','The pilot launch meets each ship before the buoys; the pilot climbs the rope ladder'],['დისპეჩერიის კოშკი: APM Terminals-ის აბრა და ქარსაზომი','The port control tower: the APM Terminals sign and the anemometer'],['სანავთობო ნავმისადგომი და ტანკერი','The tanker berth'],['ფეხით სავალი ხიდი გზის თავზე','The footbridge over the road'],['მინი საფეხბურთო მოედანი ქალაქში','The neighbourhood football pitch'],['ქალაქის ჩრდილოეთი ნაწილი: პარკინგები, სანაპირო გზა და ქვაყრილი','The north of the town: car parks, the coast road and the rock revetment'],['საშრობი დოკი და მცურავი ამწე','The dry dock and the floating crane'],['პანელები: დამალვა / ჩვენება','Panels: hide / show'],['ქარი <25 მ/წმ · ხილვადობა >80 მ','Wind <25 m/s · visibility >80 m'],['ქარი/დაქროლვა ≥ 25 მ/წმ','Wind/gust ≥ 25 m/s'],['ქარი ≥25 მ/წმ','Wind ≥25 m/s'],
 ['ამინდის პარამეტრები','Weather settings'],['ხედვა და ხმა','View and sound'],['კონტეინერისა და ბუნებრივი მოვლენების ხმები ჩართულია','Container and ambient sounds enabled'],['კონტეინერისა და ბუნებრივი მოვლენების ხმები','Container and ambient sounds'],
 ['გემი 02 Berth 12-ზე ციკლურად შემოდის, ოღონდ მხოლოდ მაშინ, როცა ზღვრები ამის საშუალებას იძლევა. ზღვრის მოხსნისას DEMO ავტომატურად გრძელდება','Vessel 02 calls at Berth 12 in a loop, but only while the limits allow it. When a limit clears, the DEMO resumes automatically'],
 ['მნიშვნელობები გამოგონილია. ანიმაცია ილუსტრაციაა და არ განსაზღვრავს ოპერაციების უსაფრთხოებას','values are made up. The animation is illustrative and does not determine operational safety'],
